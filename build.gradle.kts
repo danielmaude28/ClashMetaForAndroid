@@ -25,6 +25,8 @@ subprojects {
         mavenCentral()
         google()
         maven("https://raw.githubusercontent.com/MetaCubeX/maven-backup/main/releases")
+        // libsu (root shell access, used by HotspotShareModule) is only published on JitPack.
+        maven("https://jitpack.io")
     }
 
     val isApp = name == "app"
