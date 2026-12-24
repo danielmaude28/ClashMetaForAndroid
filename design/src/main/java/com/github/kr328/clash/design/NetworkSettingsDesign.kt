@@ -132,10 +132,56 @@ class NetworkSettingsDesign(
                 }
             }
 
+            category(R.string.hotspot_sharing_category)
+
+            val hotspotDependencies: MutableList<Preference> = mutableListOf()
+
+            val hotspotSharing = switch(
+                value = srvStore::hotspotSharing,
+                title = R.string.hotspot_sharing,
+                summary = R.string.hotspot_sharing_summary,
+            ) {
+                listener = OnChangedListener {
+                    hotspotDependencies.forEach {
+                        it.enabled = srvStore.hotspotSharing && !uiStore.enableVpn
+                    }
+                }
+            }
+
+            editableText(
+                value = srvStore::hotspotInterface,
+                adapter = object : NullableTextAdapter<String> {
+                    override fun from(value: String): String? = value.ifBlank { null }
+                    override fun to(text: String?): String = text ?: ""
+                },
+                title = R.string.hotspot_interface,
+                placeholder = R.string.hotspot_interface_placeholder,
+                empty = R.string.hotspot_interface_empty,
+                configure = hotspotDependencies::add,
+            )
+
+            // Hotspot sharing only has any effect when Clash is started in
+            // root/ClashService mode, i.e. when VpnService mode is off.
+            vpn.listener = OnChangedListener {
+                vpnDependencies.forEach {
+                    it.enabled = uiStore.enableVpn
+                }
+
+                hotspotSharing.enabled = !uiStore.enableVpn
+
+                hotspotDependencies.forEach {
+                    it.enabled = srvStore.hotspotSharing && !uiStore.enableVpn
+                }
+            }
+
             if (running) {
                 vpn.enabled = false
+                hotspotSharing.enabled = false
 
                 vpnDependencies.forEach {
+                    it.enabled = false
+                }
+                hotspotDependencies.forEach {
                     it.enabled = false
                 }
             } else {
