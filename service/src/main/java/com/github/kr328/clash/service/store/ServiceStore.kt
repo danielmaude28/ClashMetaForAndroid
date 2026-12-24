@@ -65,4 +65,23 @@ class ServiceStore(context: Context) {
         key = "dynamic_notification",
         defaultValue = true
     )
+
+    /**
+     * When enabled (and root is granted), devices connected to this
+     * phone's Wi-Fi hotspot or USB tether are transparently routed
+     * through the active Clash.Meta profile. See HotspotShareModule.
+     */
+    var hotspotSharing by store.boolean(
+        key = "hotspot_sharing",
+        defaultValue = false
+    )
+
+    /**
+     * Pin the hotspot/tether network interface name (e.g. "ap0",
+     * "wlan0"). Leave blank to auto-detect from a list of common names.
+     */
+    var hotspotInterface by store.string(
+        key = "hotspot_interface",
+        defaultValue = ""
+    )
 }

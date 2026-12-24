@@ -37,6 +37,9 @@ class ClashService : BaseService() {
         install(TimeZoneModule(self))
         install(SuspendModule(self))
 
+        if (store.hotspotSharing)
+            install(HotspotShareModule(self))
+
         try {
             while (isActive) {
                 val quit = select<Boolean> {
