@@ -149,6 +149,13 @@
     <string name="access_control_packages">Access Control Packages</string>
     <string name="access_control_packages_summary">Configure access permission for apps</string>
 
+    <string name="hotspot_sharing_category">Hotspot Sharing (Root)</string>
+    <string name="hotspot_sharing">Share to Hotspot/Tether Clients</string>
+    <string name="hotspot_sharing_summary">Route devices connected to this phone\'s hotspot or USB tether through Clash. Requires root, and VpnService mode turned off above.</string>
+    <string name="hotspot_interface">Hotspot Interface</string>
+    <string name="hotspot_interface_placeholder">Auto-detect</string>
+    <string name="hotspot_interface_empty">Auto-detect</string>
+
     <string name="options_unavailable">Options Unavailable until Clash Stopped</string>
 
     <string name="general">General</string>
