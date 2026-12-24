@@ -19,7 +19,7 @@ multiprocess = "1.0.0"
 quickie = "1.11.0"
 zxing = "3.5.3"
 androidx-activity-ktx = "1.9.0"
-libsu = "5.2.2"
+libsu = "6.0.0"
 
 [libraries]
 build-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
