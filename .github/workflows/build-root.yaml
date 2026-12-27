@@ -1,0 +1,42 @@
+name: Build Root
+on:
+  workflow_dispatch:
+  push:
+    branches: [root-mode]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: git submodule update --init --recursive --force
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
+        with:
+          go-download-base-url: 'https://github.com/MetaCubeX/go/releases/download/build'
+          go-version: '1.26'
+      - name: Apply Patches
+        run: |
+          cd $(go env GOROOT)
+          for p in $GITHUB_WORKSPACE/.github/patch/*.patch; do patch --verbose -p 1 < "$p"; done
+      - name: Unduh biner mihomo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo MetaCubeX/mihomo --pattern 'mihomo-android-arm64-v8-v*.gz' --pattern 'mihomo-android-armv7-v*.gz' --dir /tmp/m
+          gunzip -c /tmp/m/mihomo-android-arm64-v8-v*.gz > app/src/main/assets/mihomo-arm64
+          gunzip -c /tmp/m/mihomo-android-armv7-v*.gz > app/src/main/assets/mihomo-armv7
+      - run: echo 'custom.application.id=io.github.danielmaude28.cfaroot' > local.properties
+      - run: ./gradlew --no-daemon app:assembleAlphaRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CFA-Root-arm64
+          path: app/build/outputs/apk/alpha/release/*-arm64-v8a-*.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CFA-Root-armv7
+          path: app/build/outputs/apk/alpha/release/*-armeabi-v7a-*.apk
