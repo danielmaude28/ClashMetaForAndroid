@@ -23,6 +23,11 @@ jobs:
         run: |
           cd $(go env GOROOT)
           for p in $GITHUB_WORKSPACE/.github/patch/*.patch; do patch --verbose -p 1 < "$p"; done
+      - name: Tombol Start membuka Mode Root
+        run: |
+          f=app/src/main/java/com/github/kr328/clash/MainActivity.kt
+          sed -i 's/design\.startClash()$/startActivity(RootModeActivity::class.intent)/' $f
+          grep -q 'RootModeActivity::class.intent' $f
       - name: Unduh biner mihomo
         env:
           GH_TOKEN: ${{ github.token }}
